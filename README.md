@@ -71,6 +71,10 @@ Plus a 5-round headless-browser regression suite (solo, duel, booth display,
 attract mode, narrow screen — 41 checks, all passing) in
 `../cdp-tests/` (kept outside this repo; see the submission notes).
 
+Every technical claim in one traceable page:
+[EVIDENCE.md](EVIDENCE.md) — each claim mapped to the test file, results
+file, or report that proves it, including what the evidence does *not* prove.
+
 ## Built with JetBrains tools
 
 Junie CLI (headless) reviewed the whole codebase and implemented three rounds
