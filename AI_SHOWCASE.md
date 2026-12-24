@@ -2,9 +2,10 @@
 
 How Junie (JetBrains) was used on this build, honestly told: what the agent
 did, what the human checked, and what went wrong along the way. This is the
-entry's Best AI Workflow Story material. Junie CLI is the only JetBrains
-tool used on this build; JetBrains Air was evaluated for the third round
-and could not be used (see Step 4).
+entry's Best AI Workflow Story material. Junie CLI did the review and fix
+rounds; JetBrains Rider was introduced late (2026-12-24) for one
+accessibility fix (see Step 5); JetBrains Air was evaluated for the third
+round and could not be used (see Step 4).
 
 ## Setup
 
@@ -142,6 +143,23 @@ The human verified the round the same way as before: read each diff, confirmed
 the V-G balance constants were untouched, re-ran all tests independently, and
 added four checks to the browser regression suite (QR images loading on both
 screens, CTA visible on the solo score screen, CTA hidden for duel Player 1).
+
+## Step 5 — Late addition: Rider accessibility fix (Dec 24)
+
+After the Junie rounds, one accessibility gap remained: the HUD health
+plates signalled lost HP by color alone (green vs dark grey), and the HP
+container had no accessible label. This fix was made by hand in JetBrains
+Rider 2026.3.2 on the author's Windows PC — Rider was introduced late, only
+for this edit, and no broader Rider workflow is claimed:
+
+- `css/style.css`: `.hp-plate.lost` now uses a 45-degree striped pattern
+  plus a border, so lost HP is recognizable without color.
+- `js/main.js`: `#hud-hp` gets `role="img"` and
+  `aria-label="Health X of 3"`, updated with the current HP.
+
+The same changes were then applied to the source of truth, all 90 logic
+tests plus controller and haptic tests re-run green, and the build
+redeployed. IDE screenshots of the edit are kept in the project workspace.
 
 ## Final validation — beyond Junie's own checks
 
