@@ -94,6 +94,8 @@
     $('hud-avg').textContent = h.avgReaction ? h.avgReaction + 'ms' : '—';
     $('hud-acc').textContent = h.accuracy !== null ? h.accuracy + '%' : '—';
     var hp = $('hud-hp');
+    hp.setAttribute('role', 'img');
+    hp.setAttribute('aria-label', 'Health ' + h.hp + ' of 3');
     hp.innerHTML = '';
     for (var i = 0; i < 3; i++) {
       var plate = document.createElement('div');
