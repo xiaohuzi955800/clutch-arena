@@ -20,16 +20,18 @@ syntax checks re-run 2026-12-24 after the Rider accessibility fix below; the bro
 | 9 | Scan-to-play QR is real and verified | `assets/qr-play.png` (492×492, error correction Q, 629 bytes), generated offline with segno and decode-verified with jsQR to the play URL | CDP solo + display rounds check the QR image loads with alt text on both screens |
 | 10 | Haptics are capability-gated | Hit 15ms / miss 25ms / damage 60ms; no vibration on desktop or in attract mode | `js/game.js` `_vibrate()`; `tests/test-haptics.js` |
 | 11 | Offline-first is structural, not a claim | Zero dependencies, pure static site; scores in localStorage; booth display syncs via BroadcastChannel; no server, no account | Load the page from `file://` with no server running — the CDP suite does exactly this |
-| 13 | Rider accessibility fix (late addition, 2026-12-24) | JetBrains Rider 2026.3.2 on the author's Windows PC: lost-HP plates got a striped pattern + border (not color-only) in `css/style.css`, and `#hud-hp` got `role="img"` + `aria-label="Health X of 3"` in `js/main.js`; IDE screenshots kept in the project workspace | Open the live demo, lose HP, inspect `.hp-plate.lost` and `#hud-hp` |
+| 13 | Rider accessibility fix (late addition, 2026-12-24) | JetBrains Rider 2026.3.2 on the author's Windows PC: lost-HP plates got a striped pattern + border (not color-only) in `css/style.css`, and `#hud-hp` got `role="img"` + `aria-label="Health X of 3"` in `js/main.js`; screenshots of the edit taken on the author's PC at the time | Open the live demo, lose HP, inspect `.hp-plate.lost` and `#hud-hp` |
 | 12 | Junie review: 26 findings, 21 fixed | `REVIEW-JUNIE.md` — 9 correctness/data-integrity fixes, 12 UX/accessibility fixes, 5 documented accepted limitations | Full story in `AI_SHOWCASE.md` |
 
 ## What this does NOT prove (honest boundaries)
 
-- **No real booth deployment yet.** All "booth-ready" evidence is simulation plus
-  scripted browser bots. No human playtest data exists yet (5–8 players scheduled
-  mid-December 2026); no photos or video of a real booth setup.
-- **No assistive-technology or real-device testing.** Screen-reader and physical
-  touch testing were never performed; the game is pointer-only by design
+- **No real booth deployment yet.** All "booth-ready" evidence is simulation,
+  scripted browser bots, and the author's own playtest (two full phone runs on
+  2026-12-20: 8,714 and 8,907 points). No multi-player or booth-crowd playtest
+  has been done; no photos or video of a real booth setup.
+- **No assistive-technology testing.** Screen-reader testing has not been
+  performed; the only real-device touch testing is the author's two phone runs
+  (2026-12-20). The game is pointer-only by design
   (see `REVIEW-JUNIE.md`, accepted limitation #19).
 - **Local scores are not tamper-proof.** Anyone can edit localStorage. There is
   no anti-cheat claim; the boards are for a staffed booth, not an open online
